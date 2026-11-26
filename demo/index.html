@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trace Browser — built from first principles</title>
+  <link rel="stylesheet" href="style.css">
+  <style>.inline-proof { color: #7847a0; font-weight: bold; }</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <p class="eyebrow">TRACE / AN OWNED BROWSER PIPELINE</p>
+    <h1>The web, drawn by our code.</h1>
+    <p>A small desktop browser that fetches bytes, builds a document tree, resolves styles, lays out boxes, and paints its own pixels.</p>
+    <p><a href="#pipeline">Follow the pipeline</a> &nbsp; <a href="about.html">Architecture &amp; limits</a> &nbsp; <a href="stress.html">Test the layout</a></p>
+  </div>
+  <div class="nav">
+    <a href="https://example.com/">Open example.com</a> <span>&nbsp; / &nbsp;</span>
+    <a href="https://info.cern.ch/hypertext/WWW/TheProject.html">Visit the early web</a> <span>&nbsp; / &nbsp;</span>
+    <a href="#resources">Inspect resources</a>
+  </div>
+  <section class="card">
+    <p class="eyebrow">A REAL END-TO-END DEMONSTRATION</p>
+    <h2>This page is rendered by Trace.</h2>
+    <p>The document you are reading is ordinary HTML. Its external stylesheet, nested blocks, inline links, and image travel through exactly the same engine as a remote page.</p>
+    <img class="illustration" src="pipeline.png" alt="Five browser stages: fetch, parse, style, layout, paint">
+    <p class="small muted">The illustration is a bundled PNG decoded by System.Drawing; the text, surrounding boxes, and links are our display list.</p>
+    <p><span class="badge">CORE COMPLETE</span> &nbsp; HTTP / HTTPS, redirects, HTML, CSS, images, wrapping, scrolling, clickable links, back, forward, and reload.</p>
+  </section>
+  <section id="pipeline" class="card">
+    <p class="eyebrow">FROM URL TO PIXELS</p>
+    <h2>Five stages. One explicit contract.</h2>
+    <div class="step"><strong>1. Fetch.</strong> Normalize a URL, follow redirects, decode the response, then resolve relative stylesheets and images against the final address.</div>
+    <div class="step"><strong>2. Parse.</strong> Tokenize HTML and create our own tree of elements, attributes, text, parents, and children. Recover from common malformed nesting.</div>
+    <div class="step"><strong>3. Style.</strong> Match selectors and resolve declarations by importance, specificity, and source order. Inherit text properties through the tree.</div>
+    <div class="step"><strong>4. Layout.</strong> Measure text using drawing primitives, wrap inline runs into lines, and position block boxes using margin, padding, borders, and content sizes.</div>
+    <div class="step"><strong>5. Paint &amp; interact.</strong> Execute the display list. Offset document coordinates for scrolling, and reuse those coordinates to detect clicked links.</div>
+    <p>The address bar and window are native controls. <strong>The webpage viewport has no embedded browser engine.</strong></p>
+  </section>
+  <section class="card">
+    <p class="eyebrow">CSS CASCADE, VISIBLE</p>
+    <h2>Small rules with observable results.</h2>
+    <p id="cascade-proof" class="sample">This text is green: the ID selector wins over two class rules, including the class rule written later.</p>
+    <p class="sample" style="color: #7847a0">This text is purple: its inline style wins over the stylesheet's class rules. <strong>This child has its own blue rule.</strong></p>
+    <p>An embedded style tag makes <span class="inline-proof">this inline span purple and bold</span>. A <a href="about.html#limits">relative link</a> uses the document base URL.</p>
+    <p class="hidden">FAIL: display:none did not hide this paragraph.</p>
+  </section>
+  <section id="resources" class="card">
+    <p class="eyebrow">THE AMBITIOUS EXTRA</p>
+    <h2>Inspect the engine while it runs.</h2>
+    <p>Open the built-in inspector to examine the DOM, computed styles, layout boxes, and network resource records. Use it to follow a visible element back to the source and understand a failure.</p>
+    <p>Resize the window. Lines and box positions are recalculated for the viewport. Scroll, then click a link: hit testing must add the scroll offset to convert a viewport click to document coordinates.</p>
+    <p><a href="stress.html">Open the layout and failure test page</a></p>
+  </section>
+  <div class="notice">
+    <strong>A deliberate boundary.</strong> This browser supports a bounded subset of HTML and CSS. It does not execute JavaScript or implement a complete modern CSS layout system. Complex app websites can be incomplete; simple documents are its target.
+  </div>
+  <section class="card">
+    <h2>Try a page you did not prepare.</h2>
+    <p>Enter an HTTP or HTTPS address above. A networking error becomes a readable document, and a failed image leaves a placeholder. Failures belong in the inspector, not in a crash dialog.</p>
+    <p>For a reproducible offline demo, return to <a href="trace:welcome">trace:welcome</a>. This page is bundled with the project and requires no server.</p>
+  </section>
+  <p class="footer">TRACE BROWSER / Assignment 3 / HTML → tree → style → layout → painting</p>
+</main>
+</body>
+</html>

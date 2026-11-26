@@ -1,0 +1,38 @@
+/* This stylesheet is fetched as a resource, parsed, and cascaded by Trace Browser. */
+html { background-color: #edf1f6; }
+body { font-family: Segoe UI, sans-serif; font-size: 16px; color: #2e3c50; background-color: #edf1f6; margin: 24px; line-height: 1.5; }
+main { max-width: 880px; margin: 0 auto; }
+.eyebrow { color: #526781; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+.hero { background-color: #17273f; color: #ffffff; padding: 30px; border: 1px solid #17273f; margin-bottom: 18px; }
+.hero h1 { font-size: 42px; margin: 0 0 14px 0; font-weight: bold; color: #ffffff; }
+.hero p { color: #d6e2f2; font-size: 18px; margin: 0 0 12px 0; }
+.hero a { color: #9fdbfa; }
+.hero .eyebrow { color: #89b4d6; }
+h1 { font-size: 34px; margin: 0 0 14px 0; color: #17273f; }
+h2 { font-size: 24px; margin: 0 0 12px 0; color: #17273f; }
+h3 { font-size: 19px; margin: 0 0 10px 0; color: #243e59; }
+p { margin: 0 0 14px 0; }
+a { color: #12649a; text-decoration: underline; }
+strong { font-weight: bold; }
+code { font-family: Consolas, monospace; background-color: #e7edf5; color: #294765; font-size: 14px; }
+.card { background-color: #ffffff; padding: 24px; margin-bottom: 18px; border: 1px solid #cbd5e2; }
+.nav { background-color: #e0e8f1; padding: 15px 20px; margin-bottom: 18px; border: 1px solid #cad5e2; }
+.nav a { font-weight: bold; }
+.nav span { color: #607289; }
+.muted { color: #627287; }
+.small { font-size: 13px; }
+.step { background-color: #f0f5fa; padding: 14px; margin-bottom: 10px; border-left: 4px solid #4798bd; }
+.step strong { color: #23435d; }
+.badge { font-size: 12px; font-weight: bold; color: #176a61; background-color: #dcefe8; }
+.notice { background-color: #fff5df; border: 1px solid #e7c887; padding: 18px; margin-bottom: 18px; color: #6a502b; }
+.illustration { width: 100%; max-width: 770px; height: auto; margin: 10px 0 12px 0; }
+.sample { color: #af3e3e; padding: 12px; margin-bottom: 12px; background-color: #f0f5fa; border: 1px solid #cbd5e2; }
+.sample strong { color: #245d86; }
+#cascade-proof { color: #176a61; }
+.sample { color: #ca633f; }
+.footer { color: #63778f; font-size: 13px; margin: 24px 0 12px 0; }
+pre { font-family: Consolas, monospace; font-size: 13px; background-color: #eff4f9; padding: 14px; border: 1px solid #d7e1ec; }
+.hidden { display: none; }
+ul { margin: 6px 0 14px 0; padding-left: 22px; }
+li { margin-bottom: 8px; }
+@media (max-width: 640px) { body { margin: 12px; } .hero { padding: 20px; } .hero h1 { font-size: 30px; } .card { padding: 18px; } }

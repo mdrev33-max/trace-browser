@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Architecture &amp; limitations — Trace Browser</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+  <div class="nav"><a href="index.html">← Welcome</a> &nbsp; <a href="stress.html">Layout tests</a> &nbsp; <a href="#limits">Limitations</a></div>
+  <section class="card">
+    <p class="eyebrow">THE ENGINEERING DECISION</p>
+    <h1>Keep every stage inspectable.</h1>
+    <p>The central design decision is an explicit display list. Layout produces positioned drawing commands and hyperlink regions. Painting executes those commands; it does not reinterpret HTML or ask a widget to render a document.</p>
+    <p>This separation makes a wrong pixel traceable to a style or layout box, and lets the same layout coordinates drive interaction.</p>
+    <img class="illustration" src="pipeline.png" alt="Fetch, parse, style, layout, paint">
+  </section>
+  <section class="card">
+    <h2>What our code owns</h2>
+    <ul>
+      <li>HTML tokenization and tree construction, including common recovery cases.</li>
+      <li>CSS parsing, selector matching, cascade, inheritance, and style computation.</li>
+      <li>Block and inline layout, wrapping, basic tables and flex, bounded Grid and floats, positioning, and link regions.</li>
+      <li>The display list, zoom and scrolling, editable forms, navigation state, saved bookmarks/history, and inspector.</li>
+    </ul>
+    <h2>What libraries provide</h2>
+    <ul>
+      <li>System.Net.Http: HTTP transport, TLS, decompression, and a cookie container. Project code controls redirects and resources.</li>
+      <li>Windows Forms: a window, ordinary controls, input events, and scrollbars.</li>
+      <li>System.Drawing: font metrics, text and primitive drawing, PNG/JPEG/GIF decoding.</li>
+    </ul>
+    <p>No Chromium, WebKit, Gecko, Electron, system WebView, or headless browser renders the page.</p>
+  </section>
+  <section id="limits" class="card">
+    <p class="eyebrow">HONEST LIMITS</p>
+    <h2>The modern web is much larger.</h2>
+    <p><strong>JavaScript is not executed.</strong> A site whose content is created by client-side scripts may display little useful content.</p>
+    <p>Complex CSS features are outside this browser's bounded layout model. Unsupported properties are ignored. It is not a standards-complete HTML parser or browser security platform.</p>
+    <p>GIFs use their first frame. Basic SVG image shapes and paths work; full SVG, inline SVG, WebP and video remain unsupported. Resources have byte, pixel, count, and timeout limits.</p>
+    <p>Networking, ordinary navigation, resizing and edited-form layout use background preparation. The UI accepts only the current generation. Optional resources share a six-second budget with up to four workers; failures appear in the inspector.</p>
+    <p><a href="stress.html">See failures and edge cases</a> &nbsp; <a href="index.html#pipeline">Review the pipeline</a></p>
+  </section>
+  <p class="footer">Bounded support should be reproducible and explainable.</p>
+</main></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Layout &amp; failure tests — Trace Browser</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="missing-stylesheet.css"></head>
+<body><main>
+  <div class="nav"><a href="index.html">← Welcome</a> &nbsp; <a href="about.html">Architecture</a> &nbsp; <a href="#bottom">Jump to bottom</a></div>
+  <section class="card">
+    <p class="eyebrow">MAKE THE EDGE CASES VISIBLE</p>
+    <h1>Layout &amp; failure tests</h1>
+    <p>This page intentionally contains a missing stylesheet and image. They should appear as failed records in the resource inspector; the document should still render.</p>
+    <img src="missing-image.png" width="200" height="65" alt="Expected broken image placeholder">
+    <p><a href="http://127.0.0.1:1/">Try a connection failure</a> &nbsp; <a href="https://example.com/">Try HTTPS</a></p>
+  </section>
+  <section class="card">
+    <h2>Inline runs and wrapping</h2>
+    <p>Ordinary text can include <strong>bold words</strong>, <em>italic words</em>, <span style="color: #b3474a; font-size: 22px">larger red text</span>, and <a href="about.html">a link crossing a line boundary when the window is narrow</a>. Resize to change the available line width.</p>
+    <p>Long unbroken text: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz</p>
+    <p>Explicit line break:<br>this text starts on the next line.<br><a href="#bottom">This link should remain clickable after scrolling.</a></p>
+  </section>
+  <section class="card">
+    <h2>Nested boxes</h2>
+    <div style="background-color: #e5edf5; padding: 18px; border: 3px solid #597997; margin: 10px 0;">
+      <p>Outer box: 18px padding and 3px border.</p>
+      <div style="background-color: #ffffff; padding: 12px; margin: 10px; border: 1px solid #9daec1;">
+        <p>Nested box with its own padding, margin, border, and background.</p>
+        <p><a href="about.html#limits">The link belongs to this inner block.</a></p>
+      </div>
+    </div>
+    <div style="width: 240px; height: 76px; padding: 12px; border: 2px solid #4798bd; margin-bottom: 14px; background-color: #e9f6fb;">A fixed content box: width 240px, height 76px.</div>
+    <p>The next paragraph follows that box's allocated height.</p>
+  </section>
+  <section class="card">
+    <h2>Entities, Unicode, and whitespace</h2>
+    <p>&lt;HTML&gt; &amp; CSS &nbsp; &copy; 2026 &nbsp; caf&eacute; &nbsp; na&iuml;ve &nbsp; &ldquo;quoted&rdquo;</p>
+    <p>Several         spaces and a newline
+       should collapse to ordinary spaces in normal paragraph text.</p>
+    <pre>Preformatted text
+  keeps indentation
+    and line breaks.</pre>
+    <p class="hidden">FAIL: display:none did not hide this paragraph.</p>
+  </section>
+  <section class="card">
+    <h2>Scroll and navigate</h2>
+    <p>A hyperlink must be hit-tested in document coordinates. The scroll offset added to pointer coordinates must match the offset subtracted during painting.</p>
+    <p>Click a link below after scrolling. Navigate backward, then forward. Reload the page. The address field and enabled navigation controls should agree with the displayed document.</p>
+    <p><a href="about.html">Navigate to the architecture page</a></p>
+  </section>
+  <section id="bottom" class="card">
+    <p class="eyebrow">BOTTOM ANCHOR</p>
+    <h2>You reached the bottom.</h2>
+    <p><a href="#">Return to the top</a> &nbsp; <a href="index.html">Return to welcome</a></p>
+  </section>
+  <p class="footer">Intentional failures should remain isolated and inspectable.</p>
+</main></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Search formatting test - Trace Browser</title>
+<style>
+body {font-family:Segoe UI,sans-serif;font-size:16px;line-height:1.45;color:#3c4043;background-color:#fff;margin:28px;}
+main {max-width:840px;}
+h1 {font-size:28px;font-weight:500;color:#202124;margin:0 0 10px 0;}
+.note {font-size:13px;color:#70757a;margin:0 0 25px 0;}
+table {width:100%;border-spacing:0 5px;}
+td {padding:2px 6px;vertical-align:top;}
+.rank {font-size:14px;color:#70757a;text-align:right;}
+.result-link {font-size:20px;line-height:1.3;color:#1a0dab;text-decoration:none;}
+.result-snippet {font-size:14px;line-height:1.45;color:#4d5156;}
+.link-text {font-size:13px;color:#188038;}
+.spacer td {height:12px;padding:0;}
+.footer {margin-top:24px;font-size:13px;color:#70757a;}
+</style></head><body><main>
+<h1>Search results: browser engines</h1>
+<p class="note">Local HTML regression fixture, not live search results. Numbered rows, snippets and URLs use a two-column table.</p>
+<table id="results"><tbody>
+<tr><td class="rank" id="rank1">1.</td><td id="title1"><a class="result-link" href="index.html#pipeline">How a browser turns HTML and CSS into pixels</a></td></tr>
+<tr><td></td><td class="result-snippet" id="snippet1">Follow the page through networking, document parsing, style resolution, line wrapping, layout and painting. The title and snippet share a content column while the number stays in its own narrow column.</td></tr>
+<tr><td></td><td><span class="link-text">trace.local / browser-demo / pipeline</span></td></tr>
+<tr class="spacer"><td colspan="2"></td></tr>
+<tr><td class="rank">2.</td><td><a class="result-link" href="about.html">Architecture, ownership and the browser's limitations</a></td></tr>
+<tr><td></td><td class="result-snippet">Inspect the DOM tree, computed styles and layout bounds. Text, link hit regions and backgrounds are produced by our engine. A taller snippet must move the following row below it without overlap.</td></tr>
+<tr><td></td><td><span class="link-text">trace.local / architecture-and-limitations</span></td></tr>
+<tr class="spacer"><td colspan="2"></td></tr>
+<tr><td class="rank">3.</td><td><a class="result-link" href="stress.html">A deliberately long search result title that wraps across multiple lines in a narrow browser window</a></td></tr>
+<tr><td></td><td class="result-snippet">This result exercises responsive wrapping, emergency breaks in long addresses and scroll-aware clicking. Its content remains inside the second column.</td></tr>
+<tr><td></td><td><span class="link-text">trace.local / a-very-long-address-with-no-natural-spaces-abcdefghijklmnopqrstuvwxyz0123456789</span></td></tr>
+<tr class="spacer"><td colspan="2"></td></tr>
+<tr><td class="rank">4.</td><td><a class="result-link" href="newtab.html">Return to the editable new-tab search field</a></td></tr>
+<tr><td></td><td class="result-snippet">The same browser-owned parser, cascade and renderer handle this fixture and a fetched HTML results page.</td></tr>
+<tr><td></td><td><span class="link-text">trace.local / new-tab</span></td></tr>
+</tbody></table>
+<p class="footer">Resize the window or open the inspector to test reflow. <a href="index.html">Browser demo</a> / <a href="about.html">Supported features</a></p>
+</main></body></html>
